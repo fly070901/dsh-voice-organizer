@@ -1,0 +1,41 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parse host half
+        run: node --check index.js
+      - name: Parse client half
+        run: node --check client.js
+      - name: Parse self-check tool
+        run: node --check tools/diagnose.mjs
+      - name: Validate bundle manifest
+        run: |
+          node -e "
+          const pkg = JSON.parse(require('fs').readFileSync('package.json', 'utf8'));
+          const required = ['index.js', 'client.js', 'cordis.patch.yml', 'locale/zh.json', 'locale/en.json', 'icon.svg'];
+          const missing = required.filter((file) => !require('fs').existsSync(file));
+          if (missing.length) { console.error('missing files:', missing.join(', ')); process.exit(1); }
+          if (!pkg.dsh || !pkg.dsh.bundle || !pkg.dsh.client) { console.error('dsh metadata incomplete'); process.exit(1); }
+          console.log('manifest ok', pkg.name, pkg.version);
+          "
+      - name: Check locale parity
+        run: |
+          node -e "
+          const fs = require('fs');
+          const read = (lang) => Object.keys(JSON.parse(fs.readFileSync(\`locale/\${lang}.json\`, 'utf8')));
+          const zh = read('zh'), en = read('en');
+          const missing = [...zh, ...en].filter((key, index, all) => all.indexOf(key) === index && (!zh.includes(key) || !en.includes(key)));
+          if (missing.length) { console.error('locale keys differ:', missing.join(', ')); process.exit(1); }
+          console.log('locale parity ok', zh.length, 'keys');
+          "
