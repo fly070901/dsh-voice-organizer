@@ -1,6 +1,6 @@
 {
   "name": "dsh-voice-input-pro",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "description": "增强语音输入：SenseVoice 本地转写 + 纠错断句 + LLM 结构化整理（中英双语），一键插入会话草稿。",
   "type": "module",

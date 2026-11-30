@@ -1,12 +1,13 @@
-# dsh-voice-input-pro：增强语音输入（Host 路由 + 浏览器录音整理）。
+# 语音整理 / Voice tidy —— 增强语音输入（Host 路由 + 浏览器录音整理）。
 #
-# 一次安装同时注册：
-#   1. Host 半部：/api/voice-input/status 与 /api/voice-input/transcribe，
-#      负责调用 speechToText 服务转写，并用 LLM 做纠错、断句、结构化整理。
-#   2. Client 半部：会话输入框下方（composer dock）的「语音整理」录音条。
+# 一次安装同时注册两半：
+#   1. Host 半部：/api/voice-input/{status,transcribe,ping}，负责调用 speechToText
+#      服务转写，并用 LLM 做纠错、断句、结构化整理。
+#   2. Client 半部：接管输入框工具栏、模型选择器右侧那个麦克风位
+#      （conversation.input.activity，priority -1），失败时降级到 composer dock。
 #
-# 插件自带空配置即可工作：转写沿用内置语音引擎（默认 sensevoice-local），
-# 整理沿用当前默认模型（agent-default-model）。如需指定整理模型：
+# 空配置即可工作：转写沿用内置语音引擎（默认 sensevoice-local），
+# 整理沿用会话默认模型（agent-default-model）。如需指定整理模型：
 #
 #   - id: voice-input-pro
 #     name: dsh-voice-input-pro
@@ -14,6 +15,9 @@
 #       provider: deepseek-account   # 可选：整理模型 provider
 #       model: deepseek-flash        # 可选：整理模型 model
 #       mode: structured             # 可选：clean | structured | raw
+#       language: auto               # 可选：auto | zh | en
+#
+# 需要 DSH 0.2.x 及以上（提供 connection.fetch 路由桥与单槽位 priority）。
 #
 - insert:
     - id: voice-input-pro

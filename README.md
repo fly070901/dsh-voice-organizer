@@ -3,7 +3,7 @@
 > **语音整理** — enhanced voice input for DeepSeek Harness.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.2.2-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.2.3-informational.svg)](CHANGELOG.md)
 
 Enhanced voice input for DeepSeek Harness: local SenseVoice ASR plus an LLM pass that fixes recognition slips, restores punctuation, and turns rambling dictation into structured notes. Chinese and English.
 
@@ -18,9 +18,11 @@ microphone → on-device SenseVoice ASR → LLM fix / punctuate / structure → 
 
 ## Requirements
 
-- DeepSeek Harness desktop (Web UI) with the bundled `speech-to-text` and `speech-to-text-sensevoice` rows enabled.
+- DeepSeek Harness desktop 0.2.x or newer (the host half needs the `connection.fetch` route bridge and the composer slot); older builds fail with a readable error instead of a silent no-op.
+- The bundled `speech-to-text` and `speech-to-text-sensevoice` rows enabled.
 - The SenseVoice model downloaded once (the built-in plugin does this on first use).
 - A reachable model for the tidy pass; the plugin follows the session's default model unless configured otherwise.
+- **No `npm install` step**: the bundle has zero runtime dependencies and ships pre-built `index.js` / `client.js`, so cloning is enough.
 
 ## Install
 
@@ -39,6 +41,8 @@ microphone → on-device SenseVoice ASR → LLM fix / punctuate / structure → 
    Expect `application: applied`.
 
 3. Restart the desktop app once so the host half loads, then reload the chat page with `Ctrl + Shift + R`.
+
+> Keep the cloned folder where it is: a folder install links the profile to that path. Updating later is `git pull` + toggling the plugin off/on in Plugin Manager.
 
 The plugin **takes over** the microphone slot after the model selector — the shipped 录音输入 button is shadowed at a lower priority, so only one microphone appears. The built-in recognition engines stay enabled and are reused.
 
@@ -147,6 +151,13 @@ Host-half edits need a desktop restart or a plugin off/on toggle; client-half ed
 - 需要 `speech-to-text` / `speech-to-text-sensevoice` 两行保持启用；本插件复用它们注册的识别引擎。
 - 单次录音上限 180 秒，音频上限 24 MiB。
 - 它接管了输入工具栏里那个麦克风位置：内置 `@deepseek-ai/dsh-experimental-voice-input-bundle`（「录音输入」）被自动覆盖，同一条工具栏只会出现一个麦克风，不必手动关掉；内置的识别引擎行必须保留。
+
+## 安装与兼容
+
+- 别人的机器上安装：`git clone` 本仓库 → 把克隆下来的**文件夹**作为插件 bundle 安装（agent 里执行 `plugin_manager install_bundle target:<绝对路径>`，或在 Plugin Manager 里选择本地目录）→ 重启桌面端一次 → 刷新页面。
+- **没有 npm 依赖、无需构建**：`index.js` / `client.js` 已随仓库提交，克隆即可用。
+- 需要 DSH **0.2.x 及以上**；更老的版本会在 Plugin Manager 里报「缺少 connection.fetch 路由桥」，不会静默失效。
+- 文件夹安装通过 `link:` 指向克隆目录，**不要移动或删除**该目录；升级时 `git pull` 后在 Plugin Manager 里关开一次即可。
 
 ## 配置
 

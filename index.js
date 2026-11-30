@@ -580,6 +580,12 @@ async function ping(request) {
  */
 export function apply(ctx, config) {
   const settings = normalizeConfig(config)
+  const bridge = ctx.connection?.fetch
+  if (!bridge || typeof bridge.register !== 'function') {
+    throw new Error(
+      '语音整理需要 DeepSeek Harness 0.2.x 及以上（缺少 connection.fetch 路由桥）。请先升级桌面端，再重新启用本插件。',
+    )
+  }
   ctx.effect(() => {
     const disposers = [
       ctx.connection.fetch.register({
