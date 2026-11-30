@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Voice tidy">
+  <rect x="10.5" y="4.5" width="8" height="14" rx="4" fill="#2F6FDE"/>
+  <g fill="none" stroke="#2F6FDE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.6 17.2a7.9 7.9 0 0 0 15.8 0"/>
+    <path d="M14.5 25.1v3.5"/>
+    <path d="M11 28.9h7"/>
+  </g>
+  <g fill="none" stroke="#2F6FDE" stroke-width="1.9" stroke-linecap="round" opacity="0.55">
+    <path d="M25.5 13h5"/>
+    <path d="M25.5 17.5h5"/>
+    <path d="M25.5 22h3.4"/>
+  </g>
+</svg>

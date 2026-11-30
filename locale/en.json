@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Voice tidy",
+    "description": "Records on-device, then fixes and restructures the transcript into a clean draft, in Chinese or English. Click the microphone after the model selector below the composer to start and again to stop; the result is inserted into the conversation draft for editing before sending. Structured, Clean, and Verbatim control how much rewriting happens. Audio is transcribed locally by SenseVoice and never leaves the machine; the transcript is sent to the model you have selected, so the local Harness and a model must be reachable. Turning the plugin off removes the entry and leaves drafts untouched."
+  }
+}

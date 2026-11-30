@@ -1,0 +1,62 @@
+{
+  "name": "dsh-voice-input-pro",
+  "version": "0.2.2",
+  "private": true,
+  "description": "增强语音输入：SenseVoice 本地转写 + 纠错断句 + LLM 结构化整理（中英双语），一键插入会话草稿。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "tools",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "speech-to-text",
+    "sensevoice",
+    "dictation",
+    "voice-input",
+    "llm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fly070901/dsh-voice-organizer.git"
+  },
+  "homepage": "https://github.com/fly070901/dsh-voice-organizer#readme",
+  "bugs": {
+    "url": "https://github.com/fly070901/dsh-voice-organizer/issues"
+  },
+  "author": "fly070901",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
